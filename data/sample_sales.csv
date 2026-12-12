@@ -1,0 +1,18 @@
+ORDERDATE,PRODUCTLINE,SALES,STATUS
+2025-08-05,Classic Cars,450.00,Shipped
+2025-08-14,Classic Cars,400.00,Shipped
+2025-08-19,Motorcycles,520.00,Shipped
+2025-08-22,Vintage Cars,480.00,Shipped
+2025-08-27,Planes,310.00,Shipped
+2025-09-03,Classic Cars,600.00,Shipped
+2025-09-18,Classic Cars,400.00,Shipped
+2025-09-11,Motorcycles,540.00,Shipped
+2025-09-20,Vintage Cars,500.00,Shipped
+2025-09-25,Planes,360.00,Shipped
+2025-09-28,Planes,150.00,On Hold
+2025-10-04,Classic Cars,450.00,Shipped
+2025-10-12,Classic Cars,250.00,Shipped
+2025-10-15,Classic Cars,300.00,Cancelled
+2025-10-09,Motorcycles,610.00,Shipped
+2025-10-19,Vintage Cars,420.00,Shipped
+2025-10-23,Planes,390.00,Shipped

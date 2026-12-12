@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Sales Analysis Workbench</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div>
+        <span class="eyebrow">PFTP Final Project · Option 01 · Syed Ajlal Ahmed</span>
+        <h1>AI Sales Analysis Workbench</h1>
+      </div>
+      <div class="status-group">
+        <span id="connection-badge" class="badge badge-neutral">Checking backend...</span>
+        <span id="budget-badge" class="badge badge-budget">Budget: &le;1 LLM &middot; &le;1 Search</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container layout">
+    <section class="card controls-card">
+      <h2>1. Sales Data &amp; Analysis Request</h2>
+      <form id="analyze-form">
+        <div class="field-row">
+          <div class="field">
+            <label for="csv-file">Upload Sales CSV (<code>ORDERDATE, PRODUCTLINE, SALES, STATUS</code>)</label>
+            <div class="file-actions">
+              <input type="file" id="csv-file" accept=".csv,text/csv" />
+              <button type="button" id="load-sample-btn" class="btn btn-secondary">Reset Sample CSV</button>
+              <button type="button" id="toggle-csv-btn" class="btn btn-secondary">Edit CSV Rows</button>
+            </div>
+            <p id="csv-meta" class="muted">Loading sample sales export...</p>
+          </div>
+        </div>
+
+        <div id="csv-editor-wrap" class="csv-editor-wrap hidden">
+          <label for="csv-editor">Editable CSV Data (change any value and re-run to verify live chart updates)</label>
+          <textarea id="csv-editor" rows="8" spellcheck="false"></textarea>
+        </div>
+
+        <div class="field">
+          <label for="question-input">Ask a question about your shipped sales</label>
+          <textarea id="question-input" rows="3" placeholder="e.g. Which product line lost the most shipped sales from September to October 2025?">Which product line lost the most shipped sales from September to October 2025?</textarea>
+        </div>
+
+        <div class="presets">
+          <span class="presets-label">Quick demo checks:</span>
+          <button type="button" class="chip" data-search="false" data-q="Which product line lost the most shipped sales from September to October 2025?">
+            Lost Most Sales (Sept vs Oct)
+          </button>
+          <button type="button" class="chip" data-search="false" data-q="Show the monthly trend of shipped sales across all months.">
+            Monthly Trend
+          </button>
+          <button type="button" class="chip" data-search="false" data-q="Which product line had the highest profit in October 2025?">
+            Profit Check (Missing Cost)
+          </button>
+          <button type="button" class="chip" data-search="true" data-q="Compare our September and October 2025 shipped sales by product line. Find the official U.S. retail sales release for October 2025 so I can see how retail was doing overall.">
+            Compare + U.S. Retail Report
+          </button>
+        </div>
+
+        <div class="submit-row">
+          <label class="checkbox-label">
+            <input type="checkbox" id="search-checkbox" />
+            <span>Search the web for official retail market context (uses at most 1 web search)</span>
+          </label>
+          <button type="submit" id="submit-btn" class="btn btn-primary">Run Analysis</button>
+        </div>
+      </form>
+    </section>
+
+    <div id="error-banner" class="alert alert-error hidden"></div>
+
+    <section id="results-section" class="results-grid hidden">
+      <article class="card span-2 finding-card" id="finding-card">
+        <div class="card-header">
+          <h2 id="result-title">Analysis Result</h2>
+          <span id="execution-mode-pill" class="badge badge-neutral"></span>
+        </div>
+        <p id="finding-text" class="finding-text"></p>
+        <div class="rule-box">
+          <strong>Rule used:</strong> <span id="rule-used-text"></span>
+        </div>
+      </article>
+
+      <article class="card">
+        <h2>Chart</h2>
+        <div id="chart-container" class="chart-container">
+          <canvas id="sales-chart"></canvas>
+          <div id="svg-chart-fallback" class="svg-fallback hidden"></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <h2>Results Table</h2>
+        <div class="table-wrap">
+          <table id="results-table">
+            <thead id="results-thead"></thead>
+            <tbody id="results-tbody"></tbody>
+          </table>
+          <p id="table-empty" class="muted hidden">No rows to display for this request.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <h2>Reference Sources (RAG)</h2>
+        <div id="rag-sources-list" class="sources-list"></div>
+      </article>
+
+      <article class="card market-card">
+        <h2>Market Context (External Web Search)</h2>
+        <p id="market-status" class="muted">Enable "Search the web" to fetch an official retail report alongside your CSV calculations.</p>
+        <div id="market-results" class="sources-list"></div>
+      </article>
+    </section>
+  </main>
+</body>
+</html>
